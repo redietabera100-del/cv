@@ -25,17 +25,15 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: cv/package-lock.json
+          cache-dependency-path: package-lock.json
       - name: Install dependencies
-        working-directory: cv
         run: npm ci
       - name: Build site
-        working-directory: cv
         run: npm run build
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: cv/index.html
+          path: index.html
 
   deploy:
     environment:
