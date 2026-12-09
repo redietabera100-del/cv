@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import './styles.css';
 
-const competencies = [
+const defaultCompetencies = [
     'Attention to detail and sound judgment',
     'Policy and guideline adherence',
     'Confidentiality and sensitive information handling',
@@ -21,6 +21,7 @@ const initialResume = {
     role: 'Public Health Officer',
     location: 'Addis Ababa, Ethiopia',
     summary: 'Detail-oriented Public Health Officer graduate with experience in counseling, data collection, and handling sensitive information. Native Amharic speaker with fluent English communication skills. Brings sound judgment, empathy, attention to detail, and the ability to follow established procedures when working with sensitive material. Seeking to apply these transferable skills in a Content Moderator role.',
+    competencies: defaultCompetencies,
     experience: [
         {
             role: 'Call Center Agent (Counselor and Data Collector)',
@@ -91,7 +92,7 @@ function CV({ resume }) {
 
             <Section title="Professional Summary"><p className="summary">{resume.summary}</p></Section>
             <Section title="Core Competencies">
-                <ul className="skills">{competencies.map((item) => <li key={item}>{item}</li>)}</ul>
+                <ul className="skills">{(resume.competencies ?? defaultCompetencies).filter(Boolean).map((item, index) => <li key={`${index}-${item}`}>{item}</li>)}</ul>
             </Section>
             <Section title="Professional Experience">
                 {resume.experience.map((job, index) => (
@@ -151,6 +152,9 @@ function ResumeEditor({ resume, onChange }) {
                 </label>
                 <label className="full-width">Professional summary
                     <textarea rows="4" value={resume.summary} onChange={(event) => setField('summary', event.target.value)} />
+                </label>
+                <label className="full-width">Core competencies (one per line)
+                    <textarea rows="6" value={(resume.competencies ?? defaultCompetencies).join('\n')} onChange={(event) => setField('competencies', event.target.value.split('\n').map((item) => item.trim()).filter(Boolean))} />
                 </label>
                 <div className="experience-edit full-width">
                     <h3>Professional experience</h3>
