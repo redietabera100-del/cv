@@ -30,10 +30,12 @@ jobs:
         run: npm ci
       - name: Build site
         run: npm run build
+      - name: Prepare Pages artifact
+        run: mkdir -p _site && cp index.html _site/index.html
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: index.html
+          path: _site
 
   deploy:
     environment:
