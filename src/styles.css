@@ -58,6 +58,19 @@ body { margin: 0; padding: 28px; }
 .experience-edit h3 { margin: 4px 0 9px; color: var(--ink); font-size: 11pt; }
 .job-editor { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 10px; padding: 12px; border: 1px solid var(--rule); border-radius: 7px; }
 .job-editor legend { padding: 0 5px; color: var(--muted); font-size: 9pt; }
+.competency-edit { min-width: 0; margin: 0; padding: 12px; border: 1px solid var(--rule); border-radius: 7px; }
+.competency-edit legend { padding: 0 5px; color: var(--ink); font-size: 10pt; font-weight: 600; }
+.editor-hint { margin: 0 0 9px; color: var(--muted); font-size: 9pt; }
+.competency-list { display: grid; gap: 7px; }
+.competency-row { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; align-items: center; gap: 8px; }
+.competency-row.is-dragging { opacity: .45; }
+.competency-row input { min-width: 0; }
+.drag-handle, .competency-order { width: 32px; height: 36px; border: 1px solid #b8c3d5; border-radius: 5px; background: #fff; color: var(--muted); font: 600 14pt Arial, Helvetica, sans-serif; cursor: grab; }
+.competency-order { width: 34px; height: 34px; font-size: 12pt; cursor: pointer; }
+.competency-order:disabled { opacity: .4; cursor: default; }
+.competency-actions { display: flex; align-items: center; gap: 5px; }
+.competency-delete { min-height: 34px; padding: 6px 9px; }
+.competency-add { margin-top: 10px; }
 .remove-job { grid-column: 1 / -1; justify-self: start; color: #8a2d35; }
 .remove-job:hover { background: #fff5f5; }
 .download-button:disabled, .secondary-button:disabled { opacity: .6; cursor: wait; }
@@ -147,4 +160,6 @@ footer { margin-top: 15px; padding-top: 7px; border-top: 1px solid var(--rule); 
   .workspace { padding: 13px; }
   .editor-fields, .job-editor { grid-template-columns: 1fr; }
   .full-width, .remove-job { grid-column: auto; }
+  .competency-row { grid-template-columns: 28px minmax(0, 1fr); }
+  .competency-actions { grid-column: 2; }
 }

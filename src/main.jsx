@@ -130,7 +130,19 @@ function CV({ resume }) {
 }
 
 function ResumeEditor({ resume, onChange }) {
+    const [draggedCompetency, setDraggedCompetency] = useState(null);
+    const competencies = resume.competencies ?? defaultCompetencies;
     const setField = (field, value) => onChange({ ...resume, [field]: value });
+    const updateCompetency = (index, value) => {
+        setField('competencies', competencies.map((item, itemIndex) => itemIndex === index ? value : item));
+    };
+    const moveCompetency = (fromIndex, toIndex) => {
+        if (toIndex < 0 || toIndex >= competencies.length) return;
+        const reordered = [...competencies];
+        const [item] = reordered.splice(fromIndex, 1);
+        reordered.splice(toIndex, 0, item);
+        setField('competencies', reordered);
+    };
     const updateJob = (index, field, value) => {
         const experience = resume.experience.map((job, jobIndex) => jobIndex === index ? { ...job, [field]: value } : job);
         setField('experience', experience);
@@ -153,9 +165,45 @@ function ResumeEditor({ resume, onChange }) {
                 <label className="full-width">Professional summary
                     <textarea rows="4" value={resume.summary} onChange={(event) => setField('summary', event.target.value)} />
                 </label>
-                <label className="full-width">Core competencies (one per line)
-                    <textarea rows="6" value={(resume.competencies ?? defaultCompetencies).join('\n')} onChange={(event) => setField('competencies', event.target.value.split('\n').map((item) => item.trim()).filter(Boolean))} />
-                </label>
+                <fieldset className="competency-edit full-width">
+                    <legend>Core competencies</legend>
+                    <p className="editor-hint">Edit each item, drag the handle to reorder, or use the arrow buttons.</p>
+                    <div className="competency-list">
+                        {competencies.map((item, index) => (
+                            <div
+                                className={`competency-row${draggedCompetency === index ? ' is-dragging' : ''}`}
+                                key={`competency-${index}`}
+                                onDragOver={(event) => event.preventDefault()}
+                                onDrop={(event) => {
+                                    event.preventDefault();
+                                    if (draggedCompetency !== null) moveCompetency(draggedCompetency, index);
+                                    setDraggedCompetency(null);
+                                }}
+                            >
+                                <button
+                                    className="drag-handle"
+                                    type="button"
+                                    draggable
+                                    aria-label={`Drag to reorder competency ${index + 1}`}
+                                    title="Drag to reorder"
+                                    onDragStart={(event) => {
+                                        event.dataTransfer.effectAllowed = 'move';
+                                        setDraggedCompetency(index);
+                                    }}
+                                    onDragEnd={() => setDraggedCompetency(null)}
+                                >⠿</button>
+                                <label className="visually-hidden" htmlFor={`competency-${resume.id}-${index}`}>Competency {index + 1}</label>
+                                <input id={`competency-${resume.id}-${index}`} value={item} onChange={(event) => updateCompetency(index, event.target.value)} />
+                                <div className="competency-actions">
+                                    <button type="button" className="competency-order" aria-label={`Move competency ${index + 1} up`} disabled={index === 0} onClick={() => moveCompetency(index, index - 1)}>↑</button>
+                                    <button type="button" className="competency-order" aria-label={`Move competency ${index + 1} down`} disabled={index === competencies.length - 1} onClick={() => moveCompetency(index, index + 1)}>↓</button>
+                                    <button type="button" className="remove-job competency-delete" onClick={() => setField('competencies', competencies.filter((_, itemIndex) => itemIndex !== index))}>Delete</button>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                    <button className="secondary-button competency-add" type="button" onClick={() => setField('competencies', [...competencies, ''])}>+ Add competency</button>
+                </fieldset>
                 <div className="experience-edit full-width">
                     <h3>Professional experience</h3>
                     {resume.experience.map((job, index) => (
